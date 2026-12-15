@@ -1,0 +1,39 @@
+[package]
+name = "laravel-rust-google-cloud-storage"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "A Google Cloud Storage disk for Laravel for Rust applications"
+license = "MIT"
+repository = "https://github.com/macellan/laravel-rust-google-cloud-storage"
+readme = "README.md"
+keywords = ["laravel", "gcs", "google-cloud-storage", "storage"]
+categories = ["web-programming", "filesystem"]
+
+[lib]
+name = "laravel_gcs"
+
+[dependencies]
+base64 = "0.22"
+hex = "0.4"
+laravel-rust = { version = "0.3", default-features = false }
+mime_guess = "2"
+rsa = { version = "0.10", features = ["pkcs1v15"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+
+[dev-dependencies]
+getrandom = { version = "0.4", features = ["sys_rng"] }
+sha2 = "0.11"
+
+# The tests make an RSA key on each run.
+[profile.dev.package.crypto-bigint]
+opt-level = 3
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+missing_errors_doc = "allow"
