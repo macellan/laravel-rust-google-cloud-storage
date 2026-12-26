@@ -14,7 +14,7 @@ workload's service account. It needs no HMAC key either, as Cloud Storage's S3-c
 
 ```toml
 [dependencies]
-laravel-rust-google-cloud-storage = { git = "https://github.com/macellan/laravel-rust-google-cloud-storage", tag = "v0.1.0" }
+laravel-rust-google-cloud-storage = { git = "https://github.com/macellan/laravel-rust-google-cloud-storage", tag = "v0.2.0" }
 ```
 
 Register the provider in `src/app.rs`:
